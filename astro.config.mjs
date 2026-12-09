@@ -21,7 +21,7 @@ export default defineConfig({
   },
 
   // Mengubah mode ke SSR
-  output: "server",
+  // output: "server",
 
   adapter: node({
     mode: "standalone",
