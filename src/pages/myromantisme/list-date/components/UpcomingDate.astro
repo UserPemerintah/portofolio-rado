@@ -4,6 +4,19 @@ import Layout from "../../../../layouts/Layout.astro";
 import imageCat from "../../../../assets/images/04c1c8dc522b20cbe2f7dcf844cd046e.jpg";
 
 const length = 1;
+
+const desc = [
+  {
+    id: 1,
+    judul: "Jalan-Jalan 1",
+    description: "pingin jalan jalan ketempat yang sangat sunyi dan nyaman.",
+  },
+  {
+    id: 2,
+    judul: "Jalan-Jalan 2",
+    description: "Hayyuuu kita jaalnakan ke tempat impian",
+  },
+];
 ---
 
 <Layout>
@@ -16,7 +29,7 @@ const length = 1;
         </div>
         <button
           class="flex items-center gap-1"
-          onclick="window.location = 'myromantisme/list'"
+          onclick="window.location = '/myromantisme/list'"
         >
           <span>Lihat semua</span>
           <span class="">
@@ -27,37 +40,38 @@ const length = 1;
     </div>
 
     <!-- whislist render -->
-    <div id="whislist-render">
-      <!-- <p class="text-center mt-5">loading whislist .....</p> -->
-      <div
-        class="w-full p-2.5 border-2 border-stone-400 mt-3 rounded-xl"
-        onclick="window.location.href = '/myromantisme/detail'"
-      >
-        <div class="flex gap-2">
-          <!-- images -->
-          <div class="w-[20%] -rotate-10">
-            <Image
-              src={imageCat}
-              alt={"Image cat"}
-              class={"w-15 h-20 rounded-xl"}
-            />
-          </div>
-          <!-- Text -->
-          <div class="w-[70%] mt-2">
-            <div class="flex flex-col justify-center">
-              <span>jalan Jalan</span>
-              <span class="text-xs text-truncate"
-                >pingin jalan jalan ketempat yang sangat sunyi dan nyaman.</span
-              >
+    <div class="flex flex-col gap-2 mt-2" id="renderCard">
+     {
+        desc.map((item) => (
+          <a
+            href="/myromantisme/detail"
+            class="block w-full p-2.5 border-2 border-stone-400 rounded-xl hover:border-stone-600 transition-colors no-underline"
+          >
+            <div class="flex gap-2">
+              <!-- image -->
+              <div class="w-[20%] -rotate-10 flex-shrink-0">
+                <Image
+                  src={imageCat}
+                  alt={item.judul}
+                  class="w-15 h-20 rounded-xl object-cover"
+                />
+              </div>
+              <!-- Text -->
+              <div class="w-[70%] mt-2">
+                <div class="flex flex-col justify-center">
+                  <span class="font-semibold text-stone-800 no-underline">{item.judul}</span>
+                  <span class="text-xs text-stone-500 truncate">
+                    {item.description}
+                  </span>
+                </div>
+              </div>
             </div>
-          </div>
-          <div class="relative top-14 right-2">
-            <i
-              class="bi-heart text-xl font-bold"
-              onclick="this.style.color = 'red';"></i>
-          </div>
-        </div>
-      </div>
+          </a>
+        ))
+
+       
+      }
+       
     </div>
 
     <!-- conditional rendering -->
@@ -100,23 +114,42 @@ const length = 1;
 </Layout>
 
 <script>
-  // async function loadWhislist() {
-  //   try {
-  //     // const response = await fetch("/api/get-whislist");
-  //     // const data = await response.json();
-  //     // const container = document.getElementById("whislist-render");
-  //     // if (!container) return;
-  //     // container.textContent = "";
-  //     // data.array.forEach((whislistItems: any) => {
-  //     //   const li = document.createElement("li");
-  //     //   li.textContent = `
-  //     //   `;
-  //     // });
-  //     // console.log(data);
-  //   } catch (error) {
-  //     console.log(error);
-  //   }
-  // }
+  function LoadedDom() {
+    async function loadWhislist() {
+      // try {
+      //   // const response = await fetch("/api/get-whislist");
+      //   // const data = await response.json();
+      //   // const container = document.getElementById("whislist-render");
+      //   // if (!container) return;
+      //   // container.textContent = "";
+      //   // data.array.forEach((whislistItems: any) => {
+      //   //   const li = document.createElement("li");
+      //   //   li.textContent = `
+      //   //   `;
+      //   // });
+      //   // console.log(data);
+      // } catch (error) {
+      //   console.log(error);
+      // }
+    }
 
-  // document.addEventListener("DOMContentLoaded", loadWhislist);
+    const card = document.getElementById("renderCard");
+    const getImage = "/images/04c1c8dc522b20cbe2f7dcf844cd046e.jpg";
+
+    const clickLove = document.getElementById("clickLove");
+    const like = document.getElementById("like");
+
+    let statusLove = false;
+
+    clickLove?.addEventListener("click", () => {
+      statusLove = !statusLove;
+
+      clickLove.classList.toggle("bi-heart", !statusLove);
+
+      clickLove.classList.toggle("bi-heart-fill", statusLove);
+      clickLove.style.color = "red";
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", LoadedDom);
 </script>

@@ -1,0 +1,172 @@
+---
+import GlowCursor from "@/components/react/GlowCursor";
+import ParticleText from "@/components/react/ParticleText";
+import StackSection from "@/components/astro/landing_page/StackSection.astro";
+import SertificateSection from "./SertificateSection.astro";
+import ProjectSection from "./ProjectSection.astro";
+---
+
+<div style={{ position: "relative", width: "100%", height: "" }}>
+  <GlowCursor
+    client:load
+    color="#5f8bff"
+    intensity={1.3}
+    trailWidth={3}
+    linger={1.4}
+    glow={1.2}
+    clickBurst
+    theme="dark"
+    style={{}}
+    secondaryColor={() => {}}
+    blendMode={}
+  >
+    <div class="container-work">
+      <div>
+        <div class="w-full min-h-[90px] md:min-h-[120px] flex items-center px-2">
+          <ParticleText
+            client:load
+            text="My History Work | Magang"
+            particleSize={1.7}
+            density={4}
+            color="#ffffff"
+            highlightColor="#4f8dff"
+            highlightMode="motion"
+            shape="line"
+            intro="gather"
+            scatter={120}
+            gatherDuration={1900}
+            stagger={630}
+            clickBurst
+            burstStrength={1}
+            pointerRepel={34}
+            repelRadius={110}
+            idleDrift={0}
+            trigger="mount"
+            fontSize="clamp(1.35rem, 5.5vw, 4.5rem)"
+            fontWeight={650}
+            fontFamily="inherit"
+            glow
+            style={{ width: "100%" }}
+          />
+        </div>
+      </div>
+
+      <div class="work-timeline-wrapper pb-16 md:pb-44 px-5 sm:px-8 flex justify-center">
+        <div class="work-timeline flex flex-col md:flex-row gap-8 md:gap-10 w-full max-w-4xl md:w-auto">
+          <div class="flex flex-col gap-8 md:gap-0">
+            <div class="mt-2 md:mt-4">
+              <div class="flex gap-3 md:gap-2">
+                <div class="w-2 h-2 bg-white rounded-full mt-2.5 shrink-0"></div>
+                <div>
+                  <h4 class="text-lg sm:text-xl font-semibold">PT. Megarap Mitra Solusi</h4>
+
+                  <div class="items-left flex flex-col gap-2 mt-1">
+                    <span class="text-xs sm:text-sm text-white/80">- Melakukan Instalasi Wifi</span>
+                    <span class="text-xs sm:text-sm text-white/80">- Melakukan Maintenance Wifi</span>
+                    <span class="text-xs sm:text-sm text-white/80">- Melakukan Penarikan Kabel</span>
+                    <span class="text-xs sm:text-sm text-white/80">- Tim Work</span>
+                  </div>
+
+                  <div class="mt-2 flex gap-2 items-center">
+                    <div class="w-1.5 h-1.5 bg-white rounded-full shrink-0"></div>
+                    <p class="font-bold text-sm m-0">7 - 8 Bulan</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-0 md:mt-40 flex">
+              <div class="flex gap-3 md:gap-2">
+                <div class="w-2 h-2 bg-white rounded-full mt-2.5 shrink-0"></div>
+                <div>
+                  <h4 class="text-lg sm:text-xl font-semibold">Frelance Deployment Backend</h4>
+
+                  <div class="items-left flex flex-col gap-2 mt-1">
+                    <span class="text-xs sm:text-sm text-white/80">- Melakuakan Konfigurasi Nginx</span>
+                    <span class="text-xs sm:text-sm text-white/80">
+                      - Melakukan Konfigurasi Gunicorn
+                    </span>
+                    <span class="text-xs sm:text-sm text-white/80">- Melakukan Konfigurasi Service</span>
+                    <span class="text-xs sm:text-sm text-white/80">- Melakukan Monitoring Service</span>
+                    <span class="text-xs sm:text-sm text-white/80">- Tim Work</span>
+                  </div>
+
+                  <div class="mt-2 flex gap-2 items-center">
+                    <div class="w-1.5 h-1.5 bg-white rounded-full shrink-0"></div>
+                    <p class="font-bold text-sm m-0">1 Bulan (Monitoring)</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <span class="garis-tengah hidden md:block"></span>
+
+          <div class="mt-0 md:mt-30 flex">
+            <div class="flex gap-3 md:gap-2">
+              <div class="w-2 h-2 bg-white rounded-full mt-2.5 shrink-0"></div>
+              <div>
+                <h4 class="text-lg sm:text-xl font-semibold">Frelance Tugas Java</h4>
+
+                <div class="items-left flex flex-col gap-2 mt-1">
+                  <span class="text-xs sm:text-sm text-white/80">- Pembuatan Program Kasir Java</span>
+                  <span class="text-xs sm:text-sm text-white/80">- Pembuatan Laporan Praktikum</span>
+                </div>
+
+                <div class="mt-2 flex gap-2 items-center">
+                  <div class="w-1.5 h-1.5 bg-white rounded-full shrink-0"></div>
+                  <p class="font-bold text-sm m-0">1 malam</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="stack">
+      <StackSection />
+    </section>
+
+    <section id="Sertificate">
+      <SertificateSection />
+    </section>
+
+    <section id="Project">
+      <ProjectSection />
+    </section>
+  </GlowCursor>
+</div>
+
+<style>
+  .container-work {
+    padding-top: 50px;
+  }
+
+  .container-work div > h1 {
+    text-align: center;
+  }
+
+  .garis-tengah {
+    /* width: 1px; */
+    border-left: 2px solid white;
+    padding-bottom: 400px;
+  }
+
+  #stack {
+    padding-bottom: 80px;
+  }
+
+  @media (max-width: 767px) {
+    .work-timeline {
+      border-left: 2px solid rgba(255, 255, 255, 0.25);
+      padding-left: 16px;
+    }
+  }
+
+  @media (min-width: 768px) {
+    #stack {
+      padding-bottom: 200px;
+    }
+  }
+</style>

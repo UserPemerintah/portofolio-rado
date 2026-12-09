@@ -1,18 +1,84 @@
 ---
 import Layout from "../../../layouts/Layout.astro";
+import imageCat from "../../../assets/images/04c1c8dc522b20cbe2f7dcf844cd046e.jpg";
+import { Image } from "astro:assets";
+
+// Astro Server Script (Data Fetching / Props dapat ditaruh di sini jika ada)
+const wishlistItems = [
+  {
+    id: 1,
+    title: "Jalan-Jalan 1",
+    subtitle: "pingin jalan jalan ketempat yang sa...",
+    imageUrl: "https://placekitten.com/100/100",
+  },
+  {
+    id: 2,
+    title: "Jalan-Jalan 2",
+    subtitle: "Hayyuuu kita jaalnakan ke tempat i...",
+    imageUrl: "https://placekitten.com/100/100",
+  },
+];
 ---
 
 <Layout>
-  <div></div>
+  <!-- Navbar Atas Sticky -->
+
+  <!-- Main Scrollable Area -->
+  <section class="px-6 flex-1 overflow-y-auto space-y-5 py-2 mt-3 pb-24">
+    <!-- Wishlist Section Header -->
+    <div class="sticky top-0 z-30 bg-white py-3">
+      <div class="flex items-center justify-between">
+        <div class="flex gap-2 items-center">
+          <i class="bi-calendar3 text-3xl text-red-300"></i>
+          <span class="font-bold text-2xl">wishlist</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dynamic Wishlist Items (Astro Rendering) -->
+    <div class="space-y-3">
+      {
+        wishlistItems.map((item) => (
+          <div class="flex items-center border border-gray-200 p-3 rounded-2xl space-x-3 bg-white shadow-sm hover:shadow-md transition">
+            <Image
+              src={imageCat}
+              alt={item.title}
+              class="w-16 h-16 rounded-xl object-cover"
+            />
+            <div class="flex-1 overflow-hidden">
+              <h3 class="font-bold text-gray-800 text-sm">{item.title}</h3>
+              <p class="text-xs text-blue-500 truncate">{item.subtitle}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- Tombol Add (+) yang Distyle dan Mengapung di atas Footer -->
+    <div class="fixed bottom-20 right-6 z-40">
+      <button
+        onclick="window.location.href = '/myromantisme/add'"
+        class="w-14 h-14 bg-rose-400 hover:bg-rose-500 active:scale-95 text-white rounded-full shadow-lg shadow-rose-300 flex items-center justify-center transition"
+      >
+        <i class="bi-plus text-4xl leading-none"></i>
+      </button>
+    </div>
+  </section>
 
   <footer
-    class="absolute bottom-0 h-14 w-full flex align-center justify-center items-center text-center"
+    class="fixed bottom-0 left-0 right-0 h-16 w-full bg-white border-t border-gray-200 flex items-center justify-center text-center z-50"
   >
     <div class="flex gap-20">
-      <button class="" onclick="window.location = '/myromantisme/list-date'">
+      <button
+        class="text-gray-600 hover:text-pink-500 transition"
+        onclick="window.location = '/myromantisme/list-date'"
+      >
         <i class="bi-house text-3xl"></i>
       </button>
-      <button class="" onclick="window.location = '/myromantisme/list'">
+      <button
+        class="text-gray-600 hover:text-pink-500 transition"
+        onclick="window.location = '/myromantisme/list'"
+      >
         <i class="bi-list-task text-3xl"></i>
       </button>
     </div>

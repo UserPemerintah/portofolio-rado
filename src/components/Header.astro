@@ -1,9 +1,206 @@
-<header class="flex p-3 justify-between items-center bg-black rounded-xl">
-  <div class="flex items-center gap-2">
-    <h1 class="text-white">Rado</h1>
-    <div class="w-1 h-1 rounded-full bg-green-600 relative top-1"></div>
+---
+import GooeyNav from "./react/GooeyNav";
+
+const items = [
+  { label: "Home", href: "#hero" },
+  { label: "About", href: "#about" },
+  { label: "Work", href: "#work" },
+  { label: "MY Stack", href: "#stack" },
+  { label: "Setificate", href: "#Sertificate" },
+  { label: "Project", href: "#Project" },
+  { label: "Contact", href: "#contact" },
+];
+---
+
+<header class="header bg-white px-4 py-2.5 md:p-2 rounded-xl shadow-lg">
+  <div class="header-top">
+    <a href="#hero" class="brand-title">Rado.dev</a>
+
+    <div class="desktop-nav">
+      <GooeyNav
+        client:load
+        items={items}
+        initialActiveIndex={0}
+        theme="dark"
+        size="md"
+        frame
+        particleCount={15}
+        spread={56}
+        animationTime={600}
+        timeVariance={300}
+        gooeyness={0.5}
+        wobble={0.5}
+        hoverEffect
+        onChange={(index: any, item: any) => {
+          if (item?.href?.startsWith("#") && item.href.length > 1) {
+            document
+              .querySelector(item.href)
+              ?.scrollIntoView({ behavior: "smooth" });
+          }
+        }}
+        color={"#ffffffff"}
+        activeTextColor={"#BBB"}
+        style={{}}
+        activeIndex={undefined}
+      />
+    </div>
+
+    <button
+      type="button"
+      id="mobile-menu-toggle"
+      class="mobile-toggle"
+      aria-label="Toggle navigation menu"
+      aria-expanded="false"
+      aria-controls="mobile-nav-menu"
+    >
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
   </div>
-  <!-- <div>
-    <i class="bi bi-list text-white" style="font-size: 1.5rem;"></i>
-  </div> -->
+
+  <nav id="mobile-nav-menu" class="mobile-nav" aria-label="Mobile navigation">
+    {
+      items.map((item) => (
+        <a href={item.href} class="mobile-nav-link">
+          {item.label}
+        </a>
+      ))
+    }
+  </nav>
 </header>
+
+<script>
+  const toggleBtn = document.getElementById("mobile-menu-toggle");
+  const mobileMenu = document.getElementById("mobile-nav-menu");
+  const mobileLinks = document.querySelectorAll(".mobile-nav-link");
+
+  if (toggleBtn && mobileMenu) {
+    toggleBtn.addEventListener("click", () => {
+      const isOpen = mobileMenu.classList.toggle("is-open");
+      toggleBtn.classList.toggle("is-active", isOpen);
+      toggleBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    mobileLinks.forEach((link) => {
+      link.addEventListener("click", (e) => {
+        const href = link.getAttribute("href");
+        mobileMenu.classList.remove("is-open");
+        toggleBtn.classList.remove("is-active");
+        toggleBtn.setAttribute("aria-expanded", "false");
+
+        if (href && href.startsWith("#") && href.length > 1) {
+          e.preventDefault();
+          document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+        }
+      });
+    });
+  }
+</script>
+
+<style>
+  .header {
+    width: min(92%, 1280px);
+    margin: auto;
+    position: sticky;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .brand-title {
+    color: #050816;
+    font-size: clamp(1.2rem, 2vw, 1.5rem);
+    font-weight: 700;
+    text-decoration: none;
+    margin: 0;
+    letter-spacing: -0.02em;
+  }
+
+  .desktop-nav {
+    display: block;
+  }
+
+  .mobile-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid rgba(5, 8, 22, 0.12);
+    background: rgba(5, 8, 22, 0.04);
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .hamburger-line {
+    width: 20px;
+    height: 2px;
+    background-color: #050816;
+    border-radius: 999px;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+
+  .mobile-toggle.is-active .hamburger-line:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .mobile-toggle.is-active .hamburger-line:nth-child(2) {
+    opacity: 0;
+  }
+
+  .mobile-toggle.is-active .hamburger-line:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .mobile-nav {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, margin-top 0.3s ease;
+  }
+
+  .mobile-nav.is-open {
+    display: flex;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(5, 8, 22, 0.1);
+    max-height: 400px;
+  }
+
+  .mobile-nav-link {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: #050816;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+  }
+
+  .mobile-nav-link:hover,
+  .mobile-nav-link:active {
+    background-color: rgba(5, 8, 22, 0.08);
+  }
+
+  @media (max-width: 960px) {
+    .desktop-nav {
+      display: none;
+    }
+
+    .mobile-toggle {
+      display: flex;
+    }
+  }
+</style>

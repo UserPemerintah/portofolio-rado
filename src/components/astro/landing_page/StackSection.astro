@@ -1,0 +1,65 @@
+---
+import GridMotion from "@/components/react/GridMotion";
+import ParticleText from "@/components/react/ParticleText";
+
+const items = [
+  "/javascript.png",
+  "/typescript.png",
+  "/linux.png",
+  "/css.png",
+  "html.png",
+];
+---
+
+<div
+  class="container-stack overflow-hidden relative w-full h-[440px] sm:h-[520px] md:h-[600px] mx-auto"
+>
+  <div class="w-full min-h-[90px] md:min-h-[120px] flex items-center mt-6 md:mt-10 px-2">
+    <ParticleText
+      client:load
+      text="My Tech Stack"
+      particleSize={1.7}
+      density={4}
+      color="#ffffff"
+      highlightColor="#4f8dff"
+      highlightMode="motion"
+      shape="line"
+      intro="gather"
+      scatter={120}
+      gatherDuration={1900}
+      stagger={630}
+      clickBurst
+      burstStrength={1}
+      pointerRepel={34}
+      repelRadius={110}
+      idleDrift={0}
+      trigger="mount"
+      fontSize="clamp(1.75rem, 8vw, 5rem)"
+      fontWeight={650}
+      fontFamily="inherit"
+      glow
+      style={{ width: "100%" }}
+    />
+  </div>
+
+  <div class="w-full h-[calc(100%-100px)] md:h-[calc(100%-140px)]">
+    <GridMotion
+      client:load
+      items={items}
+      rows={4}
+      aspectRatio={1.33}
+      gap={16}
+      radius={14}
+      angle={-12}
+      tilt={0}
+      speed={24}
+      direction="alternate"
+      parallax={0.5}
+      spotlight={0.6}
+      dim={0}
+      fade={0}
+      grayscale={false}
+      style={{ width: "100%", height: "100%" }}
+    />
+  </div>
+</div>

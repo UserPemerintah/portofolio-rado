@@ -1,0 +1,277 @@
+---
+import Particles from "@/components/react/Particles.jsx";
+import Header from "@/components/Header.astro";
+import Lanyard from "@/components/react/Lanyard";
+import SpecularButton from "@/components/react/SpecularButton";
+import { Icon } from "astro-icon/components";
+import RotatingText from "@/components/react/RotatingText";
+import TwoSection from "./TwoSection.astro";
+import WorkSection from "./WorkSection.astro";
+---
+
+<div class="w-full bg-[#050816] text-white">
+  <header class="navbar-header">
+    <Header />
+  </header>
+  <section class="hero sticky" id="hero">
+    <div class="particles-layer">
+      <Particles
+        client:load
+        particleCount={150}
+        particleSpread={10}
+        speed={0.4}
+        particleColors={["#00ffff", "#ffffff"]}
+        moveParticlesOnHover={true}
+        connections={true}
+        connectionDistance={120}
+        glow={0.8}
+        twinkle={0.5}
+        className="particles-bg"
+        pixelRatio={1}
+        style={{ width: "100%", height: "100%" }}
+      />
+    </div>
+
+    <div class="hero-grid">
+      <div class="hero-content">
+        <h1 class="hero-title font-bold leading-tight">
+          Hello, My Name Is Rado Hidayatulloh
+        </h1>
+
+        <p class="mt-4 text-sm sm:text-base text-white/70 leading-relaxed max-w-xl">
+          I am a Software Engineer and Penetration Tester focused on building
+          scalable applications and securing them from the ground up. With
+          hands-on experience in backend architecture, API development, and
+          vulnerability assessment, I approach every line of code with both a
+          builder's discipline and an attacker's curiosity.
+        </p>
+
+        <div class="pt-6 flex flex-wrap gap-3">
+          <SpecularButton
+            client:load
+            size="md"
+            radius={18}
+            tint="#ffffff"
+            tintOpacity={0.04}
+            textColor="#f5f5f5"
+            lineColor="#ffffff"
+            baseColor="#525252"
+            intensity={1}
+            idleIntensity={0.35}
+            shineSize={10}
+            shineFade={34}
+            thickness={1.2}
+            glow={1}
+            followMouse
+            proximity={250}
+            style={{}}
+            onClick={() => {}}
+          >
+            View My Work
+          </SpecularButton>
+
+          <SpecularButton
+            client:load
+            size="md"
+            radius={18}
+            tint="#ffffff"
+            tintOpacity={0.04}
+            textColor="#f5f5f5"
+            lineColor="#ffffff"
+            baseColor="#525252"
+            intensity={1}
+            idleIntensity={0.35}
+            shineSize={10}
+            shineFade={34}
+            thickness={1.2}
+            glow={1}
+            followMouse
+            proximity={250}
+            style={{}}
+            onClick={() => {}}
+          >
+            Hire Me
+          </SpecularButton>
+        </div>
+
+        <div class="pt-6">
+          <div class="flex items-center gap-4 text-white/80">
+            <a
+              href="https://github.com"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub"
+            >
+              <Icon
+                name="simple-icons:github"
+                class="w-6 h-6 hover:text-white transition"
+              />
+            </a>
+            <a href="mailto:rado@example.com" aria-label="Email">
+              <Icon
+                name="simple-icons:gmail"
+                class="w-6 h-6 hover:text-white transition"
+              />
+            </a>
+            <a
+              href="https://linkedin.com"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn"
+            >
+              <Icon
+                name="simple-icons:linkedin"
+                class="w-6 h-6 hover:text-white transition"
+              />
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-8 md:mt-12 flex flex-wrap gap-2 sm:gap-3 items-center">
+          <h2 class="text-lg sm:text-2xl font-semibold m-0">My Role</h2>
+          <RotatingText
+            client:load
+            texts={[
+              "Software Engineer",
+              "Penetration Tester",
+              "Backend Builder",
+              "Security Researcher",
+            ]}
+            effect="slide"
+            direction="up"
+            highlight
+            highlightColor="#FFFF"
+            staggerFrom="last"
+            staggerDuration={0.025}
+            splitLevelClassName="overflow-hidden pb-1 sm:pb-1 md:pb-1"
+            rotationInterval={2000}
+            splitBy="characters"
+            blur={0}
+            auto
+            loop
+            pauseOnHover={false}
+          />
+        </div>
+      </div>
+
+      <div class="lanyard-card">
+        <Lanyard
+          client:load
+          frontImage="/sunset-7898136_1280.jpg"
+          backImage="/card-back.png"
+          strapImage="/band.png"
+          imageFit="cover"
+          cardColor="#ffffff"
+          orientation="portrait"
+          finish="glossy"
+          cornerRadius={0.3}
+          size={0.6}
+          anchor="center"
+          strapLength={0.5}
+          strapColor="#111111"
+          strapWidth={0.65}
+          metal="silver"
+          gravity={1}
+          damping={0.5}
+          elasticity={0.5}
+          breeze={0.5}
+          interactive
+          intro
+          style={{}}
+        />
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <TwoSection />
+  </section>
+
+  <section id="work">
+    <WorkSection />
+  </section>
+</div>
+
+<style>
+  .hero {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+    background: #050816;
+    isolation: isolate;
+  }
+
+  .navbar-header {
+    position: fixed;
+    top: 16px;
+    left: 0;
+    right: 0;
+    z-index: 80;
+  }
+
+  .particles-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .particles-layer :global(.particles-container),
+  .particles-layer :global(canvas) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-grid {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 40px;
+    padding: 96px clamp(24px, 8vw, 140px) 60px;
+  }
+
+  .hero-content {
+    color: white;
+    min-width: 0;
+  }
+
+  .hero-title {
+    font-size: clamp(2.15rem, 5.5vw, 4.375rem);
+    word-break: break-word;
+  }
+
+  .lanyard-card {
+    height: 700px;
+    position: relative;
+    width: 100%;
+  }
+
+  @media (max-width: 900px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding: 96px 20px 40px;
+      min-height: auto;
+    }
+
+    .lanyard-card {
+      height: 420px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero-grid {
+      padding: 88px 16px 32px;
+      gap: 20px;
+    }
+
+    .lanyard-card {
+      height: 360px;
+    }
+  }
+</style>

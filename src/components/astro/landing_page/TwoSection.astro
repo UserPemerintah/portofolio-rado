@@ -1,0 +1,76 @@
+---
+import ParticleText from "@/components/react/ParticleText";
+import ProfileCard from "@/components/react/ProfileCard";
+---
+
+<section class="relative w-full bg-[#050816] text-white py-10 md:py-16 overflow-hidden">
+  <div class="">
+    <div class="w-full min-h-[100px] md:min-h-[120px] flex items-center pb-8 md:pb-16">
+      <ParticleText
+        client:load
+        text="About Me"
+        particleSize={1.7}
+        density={4}
+        color="#ffffff"
+        highlightColor="#4f8dff"
+        highlightMode="motion"
+        shape="line"
+        intro="gather"
+        scatter={120}
+        gatherDuration={1900}
+        stagger={630}
+        clickBurst
+        burstStrength={1}
+        pointerRepel={34}
+        repelRadius={110}
+        idleDrift={0}
+        trigger="mount"
+        fontSize="clamp(2rem, 9vw, 5rem)"
+        fontWeight={650}
+        fontFamily="inherit"
+        glow
+        style={{ width: "100%" }}
+      />
+    </div>
+
+    <div class="min-h-0 lg:min-h-[500px] flex flex-col-reverse lg:flex-row m-auto w-[90%] lg:w-[80%] max-w-6xl justify-between items-center gap-10 lg:gap-12 py-6 md:py-16">
+      <div class="w-full">
+        <p class="w-full lg:w-[90%] text-sm sm:text-base leading-relaxed text-white/85 text-center lg:text-left">
+          I am a computing student, software engineer, and penetration tester
+          focused on building reliable backend systems and securing web
+          applications. I enjoy working close to the architecture—designing
+          clean data flows, enforcing solid access controls, and reviewing how
+          things behave under real-world attack scenarios. When I am not
+          building or testing applications, I spend time digging into
+          vulnerability research, system design, and hands-on security labs.
+        </p>
+      </div>
+      <!-- <span class="block border-l-2 border-white h-[300px]"></span> -->
+      <div class="w-full max-w-[340px] flex justify-center shrink-0">
+        <ProfileCard
+          client:load
+          name="Rado Hidayatulloh"
+          title="Software Engineer | Pentester"
+          handle="RadoHidayatulloh"
+          status="Online"
+          contactText="Contact"
+          avatarUrl="images/sunset-7898136_1280.jpg"
+          iconUrl="/assets/demo/iconpattern.png"
+          holo={0.8}
+          glare={0.5}
+          tiltStrength={12}
+          parallax={8}
+          radius={16}
+          enableTilt
+          intro
+          showUserInfo
+          enableMobileTilt={false}
+          theme="dark"
+          onContactClick={() => console.log("Contact clicked")}
+          backdropColor={}
+          miniAvatarUrl={() => {}}
+        />
+      </div>
+    </div>
+  </div>
+</section>
