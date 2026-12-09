@@ -1,31 +1,32 @@
 ---
 import ParticleText from "@/components/react/ParticleText";
 import { NotchedProjectCard } from "@/components/ui/Cards";
+import sert1Img from "@/assets/images/certified_certificate-1.png";
+import sert2Img from "@/assets/images/sert1.png";
 
 const certificates = [
   {
     href: "#cert-1",
-    title: "Sertificate CTF Provinsi Juara 2",
-    description: "Sertificate Cyber Security Provinsi",
-    image:
-      "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80&auto=format&fit=crop",
-    imageAlt: "Sertificate CTF Provinsi Juara 2",
+    title: "Certified CyberSecurity Educator Professional (CCEP)",
+    description:
+      "Certified in security awareness training, social engineering defense, and translating complex cybersecurity concepts into clear, actionable guidance for diverse audiences.",
+    image: sert1Img.src,
+    imageAlt: "Certified CyberSecurity Educator Professional (CCEP)",
     badge: "2024",
-    tags: ["Cyber Security", "CTF"],
+    tags: ["Cyber Security", "Educator"],
     monochrome: true,
-    surface: "#050816",
-    accent: "#FFFF",
+    surface: "",
+    accent: "",
   },
   {
     href: "#cert-2",
-    title: "Web Application Security",
+    title: "AWS Cloud Essentials For Bussines Leaders",
     description:
-      "Hands-on assessment of common web vulnerabilities and mitigations.",
-    image:
-      "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&q=80&auto=format&fit=crop",
-    imageAlt: "Cybersecurity code screen preview",
+      "Covers core AWS cloud concepts, cloud economics, security fundamentals, and how cloud architecture drives scalability and business value.",
+    image: sert2Img.src,
+    imageAlt: "AWS Cloud Essentials For Bussines Leaders",
     badge: "2026",
-    tags: ["AppSec", "Pentest"],
+    tags: ["Cloud", "Leaders", "AWS"],
     monochrome: true,
     surface: "#050816",
     accent: "#4f8dff",
@@ -47,7 +48,10 @@ const certificates = [
 ];
 ---
 
-<section id="certificates" class="w-full bg-[#050816] text-white py-12 md:py-20 px-4 sm:px-6">
+<section
+  id="certificates"
+  class="w-full bg-[#050816] text-white py-12 md:py-20 px-4 sm:px-6"
+>
   <div class="mx-auto w-full max-w-6xl">
     <div class="w-full min-h-[90px] md:min-h-[120px] flex items-center">
       <ParticleText
@@ -80,7 +84,7 @@ const certificates = [
     <div class="mt-8 md:mt-10 grid w-full gap-x-5 gap-y-8 md:gap-y-12 grid-cols-1 sm:grid-cols-2 min-[900px]:grid-cols-3 lg:gap-x-8">
       {certificates.map((cert) => (
         <NotchedProjectCard
-          client:visible
+          client:load
           href={cert.href}
           title={cert.title}
           description={cert.description}

@@ -12,9 +12,9 @@ const items = [
 ---
 
 <div
-  class="container-stack overflow-hidden relative w-full h-[440px] sm:h-[520px] md:h-[600px] mx-auto"
+  class="container-stack overflow-hidden relative w-full mx-auto flex flex-col gap-4 md:gap-8 py-6 md:py-10"
 >
-  <div class="w-full min-h-[90px] md:min-h-[120px] flex items-center mt-6 md:mt-10 px-2">
+  <div class="w-full min-h-[90px] md:min-h-[120px] flex items-center px-2">
     <ParticleText
       client:load
       text="My Tech Stack"
@@ -42,7 +42,7 @@ const items = [
     />
   </div>
 
-  <div class="w-full h-[calc(100%-100px)] md:h-[calc(100%-140px)]">
+  <div class="w-full h-[380px] sm:h-[460px] md:h-[540px]">
     <GridMotion
       client:load
       items={items}
