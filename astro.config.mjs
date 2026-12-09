@@ -1,6 +1,5 @@
 // @ts-check
 import { defineConfig } from "astro/config";
-import node from "@astrojs/node";
 
 import tailwindcss from "@tailwindcss/vite";
 
@@ -19,13 +18,6 @@ export default defineConfig({
       include: ["react", "react-dom", "react-dom/client"],
     },
   },
-
-  // Mengubah mode ke SSR
-  // output: "server",
-
-  adapter: node({
-    mode: "standalone",
-  }),
 
   integrations: [react(), icon()],
 });
