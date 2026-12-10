@@ -3,6 +3,7 @@ import ParticleText from "@/components/react/ParticleText";
 import { NotchedProjectCard } from "@/components/ui/Cards";
 import sert1Img from "@/assets/images/certified_certificate-1.png";
 import sert2Img from "@/assets/images/sert1.png";
+import sert3Img from "@/assets/images/sert3.png";
 
 const certificates = [
   {
@@ -33,14 +34,12 @@ const certificates = [
   },
   {
     href: "#cert-3",
-    title: "Backend & API Engineering",
-    description:
-      "Structured API design, authentication flows, and database modeling.",
-    image:
-      "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&q=80&auto=format&fit=crop",
+    title: "Certified Cyber Security ITCTI Darmajaya juara 3 2026",
+    description: "Certified Cyber Security ITCTI Darmajaya juara 3 2026",
+    image: sert3Img.src,
     imageAlt: "Developer workspace preview",
     badge: "2025",
-    tags: ["Backend", "API"],
+    tags: ["Cyber Security", "CTF", "Tim Work"],
     monochrome: true,
     surface: "#050816",
     accent: "#4f8dff",
@@ -97,6 +96,14 @@ const certificates = [
           accent={cert.accent}
         />
       ))}
+    </div>
+
+    <div style="display: flex; justify-content: center; margin-top: 20px;">
+      <h5>
+        <a style="text-decoration: none; color: white;" href="/content">
+          More Certificate =>
+        </a>
+      </h5>
     </div>
   </div>
 </section>
